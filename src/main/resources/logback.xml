@@ -1,0 +1,33 @@
+<configuration>
+
+  <!-- OCI SDK — reduce noise -->
+  <logger name="com.oracle.bmc" level="WARN"/>
+
+  <!-- human readable — console -->
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} %kvp{SPACE} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- human readable — log file -->
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <file>logs/app.log</file>
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} %kvp{SPACE} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- structured JSON — json file -->
+  <appender name="JSON_FILE" class="ch.qos.logback.core.FileAppender">
+    <file>logs/app.json</file>
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>    <!-- human readable to console -->
+    <appender-ref ref="FILE"/>       <!-- human readable to app.log -->
+    <appender-ref ref="JSON_FILE"/>  <!-- JSON to app.json -->
+  </root>
+
+</configuration>
