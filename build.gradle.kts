@@ -43,7 +43,7 @@ dependencies {
     implementation("net.logstash.logback:logstash-logback-encoder:8.0")
     implementation("io.opentelemetry:opentelemetry-api:1.40.0")
     implementation("io.opentelemetry:opentelemetry-sdk:1.40.0")
-    implementation("io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.8.0")
+    implementation("io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.8.0-alpha")
     implementation("com.oracle.oci.sdk:oci-java-sdk-objectstorage:3.57.0")
     implementation("com.oracle.oci.sdk:oci-java-sdk-common-httpclient-jersey3:3.57.0")
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
